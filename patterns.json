@@ -1,0 +1,65 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-05-23",
+  "senders": {
+    "HDFCBK": "HDFC Bank",
+    "HDFC": "HDFC Bank",
+    "SBIINB": "SBI",
+    "SBIPSG": "SBI",
+    "SBMSMS": "SBI",
+    "SBI": "SBI",
+    "ICICIB": "ICICI Bank",
+    "ICICI": "ICICI Bank",
+    "AXISBK": "Axis Bank",
+    "AXISBN": "Axis Bank",
+    "AXIS": "Axis Bank",
+    "KOTAKB": "Kotak Bank",
+    "KOTAK": "Kotak Bank",
+    "PAYTMB": "Paytm Bank",
+    "PYTMBN": "Paytm Bank",
+    "YESBNK": "Yes Bank",
+    "YESBK": "Yes Bank",
+    "BOIIND": "Bank of India",
+    "BOBIOF": "Bank of Baroda",
+    "PNBSMS": "PNB",
+    "PNBINB": "PNB",
+    "CANBNK": "Canara Bank",
+    "CANBK": "Canara Bank",
+    "UNIONB": "Union Bank",
+    "UBINBO": "Union Bank",
+    "IDFCBK": "IDFC Bank",
+    "IDFC": "IDFC Bank",
+    "INDUSB": "IndusInd Bank",
+    "INDBNK": "Indian Bank",
+    "SCBANK": "Standard Chartered",
+    "SCBINB": "Standard Chartered",
+    "CITIBK": "Citibank",
+    "RBLBNK": "RBL Bank",
+    "FEDERL": "Federal Bank",
+    "KVBANK": "Karnataka Bank",
+    "DCBBNK": "DCB Bank",
+    "AUBANK": "AU Small Finance Bank",
+    "EQBANK": "Equitas Bank"
+  },
+  "amount_patterns": [
+    "(?:Rs\\.?|INR|₹)\\s*([\\d,]+(?:\\.\\d{1,2})?)",
+    "([\\d,]+(?:\\.\\d{1,2})?)\\s*(?:Rs\\.?|INR|₹)",
+    "(?:for|of|amounting to)\\s+Rs\\.?\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+  ],
+  "credit_keywords": ["credited", "credit", "received", "deposited", "refund", "reversal", "cashback", "added", "\\bCr\\b"],
+  "debit_keywords": ["debited", "debit", "spent", "paid", "withdrawn", "deducted", "used", "payment of", "\\bDr\\b"],
+  "balance_patterns": [
+    "(?:bal(?:ance)?|avl|avail(?:able)?)(?:\\.|\\s|:)*(?:Rs\\.?|INR|₹)?\\s*([\\d,]+(?:\\.\\d{1,2})?)"
+  ],
+  "reference_patterns": [
+    "(?:UPI\\s*(?:ref|txn|transaction)?[.\\s#:]*|ref\\s*(?:no)?[.:\\s]*)([A-Z0-9]{10,})",
+    "(?:IMPS|NEFT|RTGS)[.\\s#:]*(?:ref|txn)?[.\\s#:]*([A-Z0-9]{8,})",
+    "UTR\\s*(?:No\\.?|:)?\\s*([A-Z0-9]{12,22})"
+  ],
+  "merchant_patterns": [
+    "(?:at|to merchant)\\s+([A-Z][A-Za-z0-9\\s&.'\\-]{2,30}?)(?:\\s+on|\\s+via|\\.)",
+    "Info:\\s*([A-Z][A-Za-z0-9\\s&.'\\-]{2,40}?)(?:\\.|$)",
+    "(?:VPA|UPI ID)[:\\s]+([a-zA-Z0-9._@\\-]+)",
+    "(?:transfer to|paid to|sent to)\\s+([A-Z][A-Za-z\\s]{2,25})"
+  ]
+}
